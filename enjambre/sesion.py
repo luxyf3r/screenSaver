@@ -15,11 +15,11 @@ def _llama(dest, ruta, iface, met, args=None):
     return _BUS.call_sync(dest, ruta, iface, met, args, None, Gio.DBusCallFlags.NONE, 2000, None).unpack()
 
 
-def inhibe(motivo):
+def inhibe(motivo, quien=APP_ID):
     """Impide que la sesión pase a inactiva: ni protector original ni apagado de pantalla.
     Se libera solo cuando este proceso termina."""
     try:
-        return _llama(*SM, "Inhibit", GLib.Variant("(susu)", (APP_ID, 0, motivo, INACTIVIDAD)))[0]
+        return _llama(*SM, "Inhibit", GLib.Variant("(susu)", (quien, 0, motivo, INACTIVIDAD)))[0]
     except GLib.Error as e:
         print("enjambre: no pude inhibir el apagado de pantalla:", e.message)
 
@@ -33,7 +33,7 @@ def libera(cookie):
 
 
 def otro_inhibe():
-    """¿Otra app pidió no molestar? (un video, una presentación…)"""
+    """¿Alguien más pidió no molestar? (un video, una presentación, Enjambre abierto a mano…)"""
     try:
         for ruta in _llama(*SM, "GetInhibitors")[0]:
             i = ("org.gnome.SessionManager", ruta, "org.gnome.SessionManager.Inhibitor")

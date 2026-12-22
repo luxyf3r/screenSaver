@@ -10,6 +10,8 @@ def main():
                         "sales con cualquier tecla · activar/desactivar: uso automático · estado")
     p.add_argument("--escena", help="empezar por una figura (sólo con «ver»)")
     a = p.parse_args()
+    from gi.repository import GLib
+    GLib.set_prgname("enjambre")  # para que la barra de tareas lo asocie con su ícono
     from . import config, vigilante
     if a.escena and a.escena not in config.ESCENAS:
         p.error("figuras: " + ", ".join(config.ESCENAS))

@@ -7,7 +7,7 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
-from . import config, sesion  # noqa: E402
+from . import APP_ID, config, sesion  # noqa: E402
 from .audio import Audio  # noqa: E402
 from .config import ESCENAS, MODOS  # noqa: E402
 from .motor import FPS_ECO, Motor  # noqa: E402
@@ -101,7 +101,7 @@ class Protector:
             self.musica.cada(5000)
         if self.cfg["economico"] == "auto":
             GLib.timeout_add_seconds(self.cfg["minutos_economico"] * 60, lambda: self._economiza(True))
-        self._cookie = sesion.inhibe("Protector de pantalla activo")
+        self._cookie = sesion.inhibe("Protector de pantalla activo", APP_ID + ".protector")
 
     def _economiza(self, si):
         if si != self.eco and not self._saliendo:

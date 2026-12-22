@@ -1,4 +1,5 @@
 """Panel de ajustes con vista previa en vivo: cada cambio se ve al instante."""
+import os
 import subprocess
 
 import gi
@@ -13,6 +14,7 @@ from .motor import Motor  # noqa: E402
 from .paleta import CON_NOMBRE  # noqa: E402
 from .ventana import Lienzo  # noqa: E402
 
+ICONO = os.path.join(os.path.dirname(vigilante.LANZADOR), "datos", "enjambre.png")
 CSS = b"""
 .vista { border-radius: 10px; }
 .titulo { font-weight: 700; font-size: 11px; letter-spacing: 1px; opacity: .6; }
@@ -24,7 +26,10 @@ CSS = b"""
 class Ajustes(Gtk.Window):
     def __init__(self):
         super().__init__(title="Enjambre")
-        self.set_icon_name("preferences-desktop-screensaver")
+        try:
+            self.set_icon_from_file(ICONO)
+        except GLib.Error:
+            self.set_icon_name("preferences-desktop-screensaver")
         self.set_default_size(1060, 640)
         self.set_position(Gtk.WindowPosition.CENTER)
         self.cfg, self._guardado, self._ver = config.carga(), 0, None

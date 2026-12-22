@@ -35,6 +35,9 @@ personal. Después:
 1. Abre **Enjambre** desde el menú.
 2. Enciende **Activar automáticamente** y elige tras cuántos minutos aparece.
 
+En el menú queda también **Enjambre: ver ahora**, que lo muestra al instante. Para tenerlo a mano, haz clic derecho
+sobre él y elige agregarlo al panel, al escritorio o a los favoritos.
+
 Para actualizar, vuelve a ejecutar `./instalar.sh`. Para quitarlo, `./instalar.sh --quitar`.
 
 > También funciona sin instalar, con `./enjambre.sh`. En ese caso no muevas ni borres la carpeta mientras esté
@@ -82,3 +85,7 @@ En una tarjeta integrada, elige **Partículas: Ligera** o **Modo económico: Sie
   es que falte OpenGL 3.3 o el driver de la tarjeta.
 
 Cómo está hecho por dentro: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
+
+## Licencia
+
+[MIT](LICENSE): úsalo, cámbialo y compártelo libremente.

@@ -8,13 +8,14 @@ DATOS="${XDG_DATA_HOME:-$HOME/.local/share}"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 APP="$DATOS/enjambre"
 MENU="$DATOS/applications/enjambre.desktop"
+MENU_VER="$DATOS/applications/enjambre-ver.desktop"
 ICONO="$DATOS/icons/hicolor/256x256/apps/enjambre.png"
 ORDEN="$HOME/.local/bin/enjambre"
 
 if [ "${1:-}" = "--quitar" ]; then
     [ -x "$APP/enjambre.sh" ] && "$APP/enjambre.sh" desactivar
     rm -rf "$APP"
-    rm -f "$MENU" "$ICONO" "$ORDEN"
+    rm -f "$MENU" "$MENU_VER" "$ICONO" "$ORDEN"
     echo "Enjambre desinstalado. Tus ajustes siguen en $CONF/enjambre (bórralos si quieres)."
     exit 0
 fi
@@ -52,8 +53,9 @@ cat > "$MENU" <<F
 [Desktop Entry]
 Type=Application
 Name=Enjambre
-GenericName=Protector de pantalla
-Comment=Protector de pantalla hecho de partículas
+GenericName=Ajustes del protector de pantalla
+Comment=Configura y activa el protector de pantalla de partículas
+StartupWMClass=enjambre
 Exec="$APP/enjambre.sh"
 Icon=enjambre
 Categories=Settings;DesktopSettings;
@@ -64,6 +66,18 @@ Actions=ver;
 Name=Ver a pantalla completa
 Exec="$APP/enjambre.sh" ver
 F
+cat > "$MENU_VER" <<F
+[Desktop Entry]
+Type=Application
+Name=Enjambre: ver ahora
+GenericName=Protector de pantalla
+Comment=Muestra el protector a pantalla completa (Esc para salir)
+Exec="$APP/enjambre.sh" ver
+Icon=enjambre
+Categories=Settings;DesktopSettings;
+Keywords=screensaver;protector;pantalla;particulas;
+StartupNotify=false
+F
 gtk-update-icon-cache -q -t "$DATOS/icons/hicolor" 2>/dev/null || true
 
 # Si ya estaba activado (quizás desde otra carpeta), que use esta copia
@@ -73,5 +87,5 @@ if [ -e "$CONF/autostart/enjambre.desktop" ]; then
     "$APP/enjambre.sh" activar
 fi
 echo
-echo "¡Listo! Búscalo como «Enjambre» en el menú y enciende «Activar automáticamente»."
+echo "¡Listo! En el menú tienes «Enjambre» (ajustes y activación) y «Enjambre: ver ahora»."
 echo "También desde la terminal:  $ORDEN ver"
